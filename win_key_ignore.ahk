@@ -2,42 +2,40 @@
 #SingleInstance force
 SendMode Input
 #InstallKeybdHook
+#MaxHotkeysPerInterval 200
 
 ; Variable um zu tracken ob gerade eine Raute gedrückt wurde
-global hashPressed := false
-global hashTime := 0
+global isBlocking := false
 
 ; Fange die Raute-Taste ab (auf deutscher Tastatur meist über eine Taste)
 ; Wir verwenden $ um Endlosschleifen zu vermeiden
 $#::
-    hashPressed := true
-    hashTime := A_TickCount
+    ; Sende die Raute
     SendRaw, #
-    ; Blockiere für 100ms alle weiteren Eingaben
-    Sleep, 100
-    hashPressed := false
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
     return
 
-; Blockiere alle Tasten für kurze Zeit nach Raute
-Up::
-Down::
-Left::
-Right::
-Home::
-End::
-PgUp::
-PgDn::
-Enter::
-Backspace::
-Delete::
-Space::
-Tab::
-Escape::
-    if (hashPressed || (A_TickCount - hashTime < 100)) {
-        ; Blockiere die Taste
-        return
-    } else {
-        ; Lasse die Taste durch
-        Send, {%A_ThisHotkey%}
-        return
-    }
+StopBlocking:
+    isBlocking := false
+    return
+
+; Nur aktiv wenn isBlocking true ist
+#If isBlocking
+    Up::return
+    Down::return
+    Left::return
+    Right::return
+    Home::return
+    End::return
+    PgUp::return
+    PgDn::return
+    Enter::return
+    Backspace::return
+    Delete::return
+    Space::return
+    Tab::return
+    Escape::return
+#If
