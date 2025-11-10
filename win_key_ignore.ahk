@@ -39,19 +39,9 @@ $5::
     return
 
 ; Fange die %-Taste ab (Shift+5, sendet automatisch ein 'R')
-$+5::
+$%::
     ; Sende nur das %
-    Send, {%}
-    ; Aktiviere Blocking
-    isBlocking := true
-    ; Timer um Blocking nach 100ms zu deaktivieren
-    SetTimer, StopBlocking, -100
-    return
-
-; Fange die ß-Taste ab (sendet automatisch ein 'p')
-$ß::
-    ; Sende nur das ß
-    SendRaw, ß
+    Send, `%
     ; Aktiviere Blocking
     isBlocking := true
     ; Timer um Blocking nach 100ms zu deaktivieren
@@ -59,7 +49,7 @@ $ß::
     return
 
 ; Fange die ?-Taste ab (Shift+ß, sendet automatisch ein 'P')
-$+ß::
+$?::
     ; Sende nur das ?
     SendRaw, ?
     ; Aktiviere Blocking
