@@ -28,6 +28,46 @@ $'::
     SetTimer, StopBlocking, -100
     return
 
+; Fange die 5-Taste ab (sendet automatisch ein 'r')
+$5::
+    ; Sende nur die 5
+    SendRaw, 5
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
+    return
+
+; Fange die %-Taste ab (Shift+5, sendet automatisch ein 'R')
+$+5::
+    ; Sende nur das %
+    Send, {%}
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
+    return
+
+; Fange die ß-Taste ab (sendet automatisch ein 'p')
+$ß::
+    ; Sende nur das ß
+    SendRaw, ß
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
+    return
+
+; Fange die ?-Taste ab (Shift+ß, sendet automatisch ein 'P')
+$+ß::
+    ; Sende nur das ?
+    SendRaw, ?
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
+    return
+
 StopBlocking:
     isBlocking := false
     return
