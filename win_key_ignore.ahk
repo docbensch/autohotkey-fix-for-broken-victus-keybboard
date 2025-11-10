@@ -58,6 +58,16 @@ $?::
     SetTimer, StopBlocking, -100
     return
 
+; Fange das ß ab (WIP, geht noch nicht)
+$sc027::
+    ; Sende nur das ß mit Unicode
+    Send, {U+00DF}
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
+    return
+
 StopBlocking:
     isBlocking := false
     return
