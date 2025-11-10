@@ -38,6 +38,16 @@ $5::
     SetTimer, StopBlocking, -100
     return
 
+; Fange die 6-Taste ab (sendet automatisch ein 'u')
+$6::
+    ; Sende nur die 6
+    SendRaw, 6
+    ; Aktiviere Blocking
+    isBlocking := true
+    ; Timer um Blocking nach 100ms zu deaktivieren
+    SetTimer, StopBlocking, -100
+    return
+
 ; Fange die %-Taste ab (Shift+5, sendet automatisch ein 'R')
 $%::
     ; Sende nur das %
